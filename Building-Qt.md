@@ -41,3 +41,13 @@ so the first line looks like this:
 #  if defined(AT_BASE) && not(__sun)
 ```
 This disables the code under it on Solaris, which does not have getauxval (this is a workaround, perhaps there is a better solution). Now you can (hopefully successfully) configure:
+```
+PATH=/frameworks/gcc/bin/:$PATH ../configure -platform nebula -prefix /frameworks/qt -qt-xcb -system-freetype -xkbcommon --no-feature-opengl --no-feature-vnc
+```
+Now you need to nuke the versioning in src/corelib/global/qversiontagging.cpp and src/corelib/global/qversiontagging.h, because it fails to link with it, and then add the input directory in the plugins.pro file in case we build with xkbcommon enabled (if you don't do it, it won't build xkbcommon support and the XCB plugin will complain).
+
+Then you can build and install:
+```
+PATH=/frameworks/gcc/bin/:$PATH gmake
+PATH=/frameworks/gcc/bin/:$PATH gmake install
+```
