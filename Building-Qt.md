@@ -51,3 +51,4 @@ Then you can build and install:
 PATH=/frameworks/gcc/bin/:$PATH gmake
 PATH=/frameworks/gcc/bin/:$PATH gmake install
 ```
+Note: QtX11Extras, QtSvg and QtTools are also good to include to the package for the purpose of building LXQt.
